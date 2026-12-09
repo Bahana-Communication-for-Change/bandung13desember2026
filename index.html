@@ -3,47 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Publik ingin demokrasi, tapi bukan versi kita</title>
+<title>Publik ingin demokrasi, tapi bukan versi kita · Bahana</title>
 <meta name="description" content="Lalu, bagaimana kita bersama mereka menahan otoritarianisme?">
 <meta property="og:title" content="Publik ingin demokrasi, tapi bukan versi kita">
 <meta property="og:description" content="Lalu, bagaimana kita bersama mereka menahan otoritarianisme?">
 <meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--text:#231f20;--sub:#595a5c;--accent:#00bff2;--line:#d9dadb;--bg:#fff}
+:root{
+  --cyan-50:#effaff;--cyan-100:#d7f0fc;--cyan-400:#2bc6f5;--cyan-500:#00bff2;--cyan-600:#00a3d6;--cyan-700:#0083ad;
+  --ink-900:#231f20;--ink-800:#34302f;--grey-600:#595a5c;--grey-500:#76777a;--grey-300:#c2c3c5;--grey-200:#dedfe1;--grey-100:#eef0f1;--grey-50:#f6f7f8;--white:#fff;
+  --font:"Source Sans 3","Source Sans Pro",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;
+  --shadow-lg:0 12px 32px rgba(35,31,32,.12),0 4px 8px rgba(35,31,32,.05);
+  --ease:cubic-bezier(0.2,0,0,1);
+  --prose:720px;--wide:900px;--bar:60px;
+}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Source Sans 3','Source Sans Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:19px;line-height:1.65}
-main{max-width:720px;margin:0 auto;padding:48px 20px 96px}
-h1{font-size:2.3rem;line-height:1.15;margin:0 0 .4em;letter-spacing:-.01em}
-h2{font-size:1.6rem;line-height:1.25;margin:2.2em 0 .5em}
-h3{font-size:1.25rem;line-height:1.3;margin:1.8em 0 .5em}
-h4{font-size:1.05rem;margin:1.5em 0 .4em}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--white);color:var(--ink-800);font-family:var(--font);font-size:1.125rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan-700);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--ink-900)}
+:focus-visible{outline:3px solid var(--cyan-400);outline-offset:2px;border-radius:3px}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:30;height:var(--bar);display:flex;align-items:center;gap:16px;padding:0 20px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--grey-200)}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 10px;border:1px solid var(--grey-300);border-radius:var(--radius-sm);background:var(--white);color:var(--ink-900);font:600 .95rem var(--font);cursor:pointer;transition:background .12s var(--ease),border-color .12s var(--ease)}
+.menu-btn:hover{background:var(--grey-50);border-color:var(--ink-900)}
+.burger{width:20px;height:14px;position:relative;display:inline-block}
+.burger span{position:absolute;left:0;right:0;height:2px;background:var(--ink-900);border-radius:2px;transition:transform .2s var(--ease),opacity .2s var(--ease)}
+.burger span:nth-child(1){top:0}.burger span:nth-child(2){top:6px}.burger span:nth-child(3){top:12px}
+.menu-btn[aria-expanded="true"] .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .burger span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.wordmark{font-weight:900;letter-spacing:-.02em;font-size:1.35rem;color:var(--ink-900);text-decoration:none}
+.wordmark i{font-style:normal;color:var(--cyan-500)}
+.wordmark{display:inline-flex;align-items:center;line-height:0}
+.wordmark img{display:block;height:18px;width:auto}
+footer .wordmark img{height:20px;margin:0 auto 10px}
+.bar .current{margin-left:auto;font-size:.9rem;color:var(--grey-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--cyan-500)}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(35,31,32,.45);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.drawer{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(360px,88vw);background:var(--ink-900);color:var(--white);transform:translateX(-102%);visibility:hidden;transition:transform .28s var(--ease),visibility 0s linear .28s;display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+body.nav-open .scrim{opacity:1;pointer-events:auto}
+body.nav-open .drawer{transform:none;visibility:visible;transition:transform .28s var(--ease),visibility 0s}
+.drawer header{display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding:0 16px 0 24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer .wordmark{color:var(--white)}
+.close-btn{width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:var(--radius-sm);background:transparent;color:var(--white);font-size:1.4rem;line-height:1;cursor:pointer}
+.close-btn:hover{border-color:var(--cyan-500);color:var(--cyan-500)}
+.drawer .eyebrow{margin:24px 24px 8px;color:var(--grey-300)}
+.drawer ol{list-style:none;margin:0;padding:0 12px 24px;overflow-y:auto;counter-reset:s}
+.drawer li{counter-increment:s}
+.drawer li a{display:flex;gap:14px;padding:12px;border-radius:var(--radius-sm);color:var(--white);text-decoration:none;font-weight:600;line-height:1.3}
+.drawer li a::before{content:counter(s,decimal-leading-zero);color:var(--grey-500);font-weight:600;font-size:.85rem;padding-top:2px;min-width:22px}
+.drawer li a:hover{background:rgba(255,255,255,.07)}
+.drawer li a.active{background:rgba(0,191,242,.14);color:var(--cyan-500)}
+.drawer li a.active::before{color:var(--cyan-500)}
+.drawer .top-link{margin:auto 24px 24px;color:var(--cyan-100);font-size:.95rem}
+
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+
+.cover{margin:0;position:relative;background:var(--ink-900)}
+.cover img{display:block;width:100%;height:clamp(240px,52vh,560px);object-fit:cover;object-position:50% 70%}
+.cover figcaption{position:absolute;right:12px;bottom:10px;margin:0;padding:3px 8px;border-radius:4px;background:rgba(35,31,32,.6);color:#fff;font-size:.75rem;line-height:1.3}
+.cover figcaption a{color:var(--cyan-100)}
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:72px 20px 56px;border-bottom:1px solid var(--grey-200)}
+.hero::before{content:"";position:absolute;width:900px;height:900px;right:-420px;top:-480px;border-radius:50%;background:radial-gradient(circle,rgba(0,191,242,.28) 0%,rgba(215,240,252,.55) 32%,rgba(255,255,255,0) 66%);pointer-events:none}
+.hero-inner{position:relative;max-width:var(--wide);margin:0 auto}
+.hero .eyebrow{color:var(--cyan-700);margin:0 0 16px}
+h1{margin:0;font-weight:900;font-size:clamp(2.2rem,5.2vw,3.75rem);line-height:1.08;letter-spacing:-.02em;color:var(--ink-900);max-width:16ch}
+h1 .sub{display:block;font-weight:700;font-size:.52em;line-height:1.25;letter-spacing:-.01em;color:var(--grey-600);margin-top:14px;max-width:none}
+.lead{margin:28px 0 0;max-width:var(--prose);font-size:1.3rem;line-height:1.55;color:var(--ink-900)}
+.byline{margin-top:24px;font-size:.95rem;color:var(--grey-600)}
+.byline strong{color:var(--ink-900);font-weight:600}
+
+/* Body */
+main{padding:24px 20px 96px}
+.sec{max-width:var(--prose);margin:0 auto;padding-top:40px}
+h2{margin:24px 0 16px;font-weight:700;font-size:clamp(1.6rem,3vw,1.875rem);line-height:1.25;letter-spacing:-.01em;color:var(--ink-900)}
+h2::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--cyan-500);margin-bottom:18px}
+h3{font-size:1.25rem;color:var(--ink-900);margin:28px 0 8px}
 p{margin:0 0 1.1em}
-a{color:#0074a0;text-underline-offset:2px}
-a:hover{color:#004f6e}
-ul{padding-left:1.3em;margin:0 0 1.1em}li{margin-bottom:.5em}
-figure.chart{margin:1.8em -60px 2em;padding:0}
-@media(max-width:900px){figure.chart{margin-left:0;margin-right:0}}
-.chartbox{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+strong{color:var(--ink-900)}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto}
+figure.chart{margin-left:calc(50% - min(50vw - 20px, var(--wide)/2));margin-right:calc(50% - min(50vw - 20px, var(--wide)/2));border:1px solid var(--grey-200);border-radius:var(--radius-lg);padding:20px 20px 0;background:var(--white)}
+figure.chart figcaption{margin:12px -20px 0;padding:14px 20px;border-top:1px solid var(--grey-200);background:var(--grey-50);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+figure.photo img{border-radius:var(--radius-md);max-height:640px;object-fit:cover}
+figure.photo.portrait img{max-width:420px;margin:0 auto}
+figcaption{font-size:.92rem;line-height:1.5;color:var(--grey-600);margin-top:10px}
+ul,ol{padding-left:1.3em;margin:0 0 1.1em}
+li{margin:.3em 0}
+#references ul{list-style:none;padding:0}
+#references li{font-size:.95rem;padding-left:1.5em;text-indent:-1.5em}
+#notes p{font-size:1rem}
+.table-cap{font-weight:600;color:var(--ink-900);font-size:1rem;margin:32px 0 10px}
+.table-wrap{overflow-x:auto;margin:0 0 24px;border:1px solid var(--grey-200);border-radius:var(--radius-md)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.45}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--grey-200)}
+tr:last-child td{border-bottom:0}
+th{background:var(--grey-50);color:var(--ink-900);font-weight:600;font-size:.85rem}
+td.num,th.num{text-align:right}
+footer{border-top:1px solid var(--grey-200);padding:32px 20px;text-align:center;color:var(--grey-600);font-size:.9rem}
+footer .wordmark{font-size:1.1rem}
+
+:root{--text:#231f20;--sub:#595a5c}
+.cover{margin:0;position:relative;background:var(--ink-900)}
+.cover img{display:block;width:100%;height:clamp(240px,52vh,560px);object-fit:cover;object-position:50% 60%}
+.cover figcaption a{color:var(--cyan-100)}
+.cover figcaption{position:absolute;right:12px;bottom:10px;margin:0;padding:3px 8px;border-radius:4px;background:rgba(35,31,32,.6);color:#fff;font-size:.75rem;line-height:1.3}
+html{-webkit-text-size-adjust:100%}
+h4{font-size:1.05rem;color:var(--ink-900);margin:26px 0 6px}
+.hero .lead{font-style:italic}
+.chartbox{overflow-x:auto}
 .chartbox svg{display:block;width:100%;min-width:640px;height:auto}
-figcaption{font-size:.8rem;line-height:1.45;color:var(--sub);margin-top:.5em}
-.tablewrap{overflow-x:auto;margin:1em 0 2em}
-table{border-collapse:collapse;width:100%;font-size:.85rem;line-height:1.4;min-width:640px}
-th,td{border:1px solid var(--line);padding:.5em .6em;text-align:left;vertical-align:top}
-th{background:#f4f5f5}
-.prelim{font-size:.8rem;line-height:1.4;color:var(--sub);border-left:3px solid var(--accent);padding:.1em 0 .1em .7em;margin:-.5em 0 1.4em}
+figure.chart{padding:20px 20px 0}
+.prelim{font-size:.85rem;line-height:1.45;color:var(--grey-600);background:var(--grey-50);border:1px solid var(--grey-200);border-radius:var(--radius-sm);padding:8px 12px;margin:-.4em 0 1.4em}
+.prelim::before{content:"Temuan awal";display:inline-block;margin-right:8px;padding:1px 8px;border-radius:999px;background:var(--cyan-100);color:var(--ink-900);font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.table-wrap table{min-width:640px}
+@media (max-width:640px){.bar .current{display:none}.menu-btn .lbl{display:none}.menu-btn{padding:0 10px}body{font-size:1.06rem}.lead{font-size:1.15rem}figure.chart{padding:14px 14px 0}}
 </style>
 </head>
 <body>
+<div class="bar" role="banner">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"><span></span><span></span><span></span></span><span class="lbl">Bagian</span></button>
+  <a class="wordmark" href="#top" aria-label="Bahana, kembali ke atas"><img src="img/bahana-ink.png" alt="Bahana" width="112" height="18"></a>
+  <span class="current" id="current" aria-live="polite"></span>
+  <div class="progress" id="progress"></div>
+</div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Bagian" aria-hidden="true">
+  <header><span class="wordmark"><img src="img/bahana-white.png" alt="Bahana" width="112" height="18"></span><button class="close-btn" id="closeBtn" aria-label="Tutup menu">&times;</button></header>
+  <p class="eyebrow">Lompat ke bagian</p>
+  <ol id="navList"><li><a href="#suara-kita-dibungkam-dengan-satu-cap" data-target="suara-kita-dibungkam-dengan-satu-cap">Suara kita dibungkam dengan satu cap</a></li><li><a href="#selama-enam-dekade-negara-menokohkan-pemerintah-sebagai-kepa" data-target="selama-enam-dekade-negara-menokohkan-pemerintah-sebagai-kepa">Selama enam dekade, negara menokohkan pemerintah sebagai kepala keluarga</a></li><li><a href="#represi-nyata-tetapi-cap-melawan-pemerintah-ampuh-membalas-t" data-target="represi-nyata-tetapi-cap-melawan-pemerintah-ampuh-membalas-t">Represi nyata, tetapi cap &quot;melawan pemerintah&quot; ampuh membalas tuntutan yang terdengar seperti perlawanan</a></li><li><a href="#menagih-kewajiban-yang-mangkrak-lebih-aman-dan-menggerakkan" data-target="menagih-kewajiban-yang-mangkrak-lebih-aman-dan-menggerakkan">Menagih kewajiban yang mangkrak lebih aman dan menggerakkan warga, apalagi kalau kita sebarkan bersama</a></li><li><a href="#sepakati-narasi-bersama-bukan-slogan-yang-sama" data-target="sepakati-narasi-bersama-bukan-slogan-yang-sama">Sepakati narasi bersama, bukan slogan yang sama</a></li><li><a href="#catatan-metode" data-target="catatan-metode">Catatan metode</a></li></ol>
+  <a class="top-link" href="#top" data-target="top">&uarr; Kembali ke atas</a>
+</nav>
+<figure class="cover" id="top">
+  <img src="img/cover-wide.jpg" alt="Asap suar merah dalam aksi malam di antara gedung perkantoran Jakarta, Oktober 2026" fetchpriority="high">
+  <figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Flare_night,_October_2026,_Indonesia..jpg">Kaliper1</a>, CC0, via Wikimedia Commons</figcaption>
+</figure>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Bahana &middot; Bandung, 13 Desember 2026</p>
+    <h1 id="title">Publik ingin demokrasi, tapi bukan versi kita</h1>
+    <p class="lead"><em>Lalu, bagaimana kita bersama mereka menahan otoritarianisme?</em></p>
+  </div>
+</header>
 <main>
-<h1>Publik ingin demokrasi, tapi bukan versi kita</h1>
-<p><em>Lalu, bagaimana kita bersama mereka menahan otoritarianisme?</em></p>
-<h2>Suara kita dibungkam dengan satu cap</h2>
+<section id="suara-kita-dibungkam-dengan-satu-cap" class="sec"><h2>Suara kita dibungkam dengan satu cap</h2>
 <p>Banyak tanda Orde Baru jilid II sedang bangkit. Soeharto ditetapkan sebagai <a href="https://setkab.go.id/gelar-pahlawan-nasional-2025-prabowo/">Pahlawan Nasional</a> pada 10 November 2025. V-Dem kini menggolongkan Indonesia sebagai <a href="https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf">otokrasi elektoral</a>, setelah Indeks Demokrasi Liberal kita turun dari sekitar 0,5 menjadi <a href="https://databoks.katadata.co.id/en/education/statistics/69ca351a717b9/indonesias-liberal-democracy-weakened-in-2025-lowest-in-a-decade">0,30</a> (skala 0–1) dalam sepuluh tahun. Bahwa Anda ada di sini sekarang menunjukkan Anda yakin ini harus dan bisa dilawan, serta akan lebih mungkin berhasil jika warga dari berbagai lapisan ikut bersuara.</p>
 <p>Tetapi negara punya satu senjata untuk membungkam suara itu: cap &quot;melawan pemerintah&quot;. Setelah gelombang unjuk rasa akhir Agustus 2025, Presiden Prabowo menyebut ada tindakan yang &quot;mengarah pada makar dan terorisme&quot; (<a href="https://kabar24.bisnis.com/read/20250831/15/1907265/pernyataan-lengkap-prabowo-di-istana-tunjangan-dpr-dihapus-hingga-tudingan-makar">31 Agustus 2025</a>). Cap ini ampuh karena mayoritas warga mudah menyamakan kritik dengan pembangkangan.  Dalam diskusi kelompok terpumpun kami di Delta Pawan, Bontang, dan Sorong tahun 2025, takut dianggap melawan pemerintah adalah hambatan terkuat untuk bersuara. Seorang ibu di Bontang berkata: &quot;Mau menyampaikan juga takut soalnya kita orang kecil, bisanya melawan pakai apa?&quot;</p>
-<p class="prelim">Temuan awal, belum terbit. Sumber: diskusi kelompok terpumpun uji narasi Voltaire di Delta Pawan, Bontang, dan Sorong (Agustus 2025), analisis internal.</p>
+<p class="prelim">Belum terbit. Sumber: diskusi kelompok terpumpun uji narasi Voltaire di Delta Pawan, Bontang, dan Sorong (Agustus 2025), analisis internal.</p>
 <p>Kami menduga tuntutan berbasis hak paling mudah terkena cap itu, karena di telinga mayoritas warga, itu terdengar seperti perlawanan. Karena itu, untuk menahan kebangkitan otoritarianisme, kita perlu berhenti mengandalkan tuntutan berbasis hak ketika berbicara dengan mayoritas warga yang berpikir dalam logika kewajiban dan kesetimpalan. Tulisan ini menjelaskan dari mana logika itu datang, mengapa tuntutan kita mudah dicap melawan, lalu menawarkan apa yang bisa kita kerjakan bersama.</p>
-<h2>Selama enam dekade, negara menokohkan pemerintah sebagai kepala keluarga</h2>
+</section>
+<section id="selama-enam-dekade-negara-menokohkan-pemerintah-sebagai-kepa" class="sec"><h2>Selama enam dekade, negara menokohkan pemerintah sebagai kepala keluarga</h2>
 <p>Dari mana logika kewajiban dan kesetimpalan ini datang? Seorang penghuni lapas tahun 1930an di Italia punya teori: negara memerintah bukan hanya dengan paksaan, tetapi juga dengan persetujuan warga, yang antara lain dibangun lewat cerita. Cerita penguasa terus diulang lewat pidato, sekolah, media, dan lembaga agama sampai dianggap sudah sewajarnya  sehingga tak perlu dipertanyakan. Contohnya, julukan &quot;Bapak Pembangunan&quot; yang <a href="https://jdih.kemenkeu.go.id/api/download/fulltext/1983/V~MPR~1983TAP.htm">dikukuhkan MPR untuk Soeharto pada 1983</a>. Julukan itu belum pudar, juga di kalangan warga biasa: sejak 2013, <a href="https://www.liputan6.com/news/read/810558/mengenang-6-tahun-wafatnya-pak-harto">stiker dan kaus</a> bergambar Soeharto tersenyum dengan tulisan &quot;<em>Piye kabare? Penak jamanku, to</em>?&quot; bermunculan, antara lain di <a href="https://repository.unair.ac.id/39549/2/2.%20ABSTRAK.pdf">bak truk dan angkutan umum</a>. Cerita itu bertahan karena sebagian cocok dengan pengalaman warga: banyak orang tua kita bersekolah di SD Inpres, dan Indonesia sempat berswasembada beras pada 1984. Sang &quot;bapak&quot; memang terbukti memberi.</p>
 <p>Kami tidak bisa menguji secara langsung teori tersebut. Untuk melakukannya secara ilmiah, kami perlu membandingkan orang Indonesia yang puluhan tahun mendengar cerita negara dengan yang sama sekali tidak pernah mendengarnya. Kelompok pembanding seperti itu tidak ada. </p>
 <p>Namun kami sudah memetakan isi cerita-cerita itu. Ada dua cerita yang menonjol.</p>
@@ -65,7 +184,8 @@ th{background:#f4f5f5}
 <p>Kedua cerita ini saling menguatkan. Kalau pemerintah adalah kepala keluarga, pembangunan terasa seperti pemberian yang harus dibalas dengan kepatuhan. Pemerintah dipandang sebagai penguasa yang paling tahu arah negara, bukan pengurus yang bertanggung jawab kepada warganya. </p>
 <p>Survei nasional kami tentang perubahan iklim dan transisi energi (Green Barometer, 2026) memberi petunjuk ke arah itu. Hampir dua pertiga warga (64%) menilai upaya pemerintah menangani perubahan iklim belum cukup. Namun, di antara mereka hanya 23% yang merasa &quot;diperlakukan sewenang-wenang&quot;. Nyaris separuhnya justru merasa tenang, senang, atau malah bersyukur (Grafik 5). Bisa jadi upaya negara yang tidak cukup tidak dianggap sebagai pelanggaran. Dalam logika ini, meminta lebih terasa seperti tidak tahu terima kasih, dan kritik pun terasa seperti membangkang. </p>
 <figure id="g5" class="chart" data-key="g5"><div class="chartbox"></div><figcaption>Grafik 5. Analisis data mentah Green Barometer gelombang 1 (Bahana, April–Mei 2026, berkas final n = 2.033), hanya responden yang menilai upaya pemerintah menangani perubahan iklim belum cukup (n = 1.217), berbobot.</figcaption></figure>
-<h2>Represi nyata, tetapi cap &quot;melawan pemerintah&quot; ampuh membalas tuntutan yang terdengar seperti perlawanan</h2>
+</section>
+<section id="represi-nyata-tetapi-cap-melawan-pemerintah-ampuh-membalas-t" class="sec"><h2>Represi nyata, tetapi cap &quot;melawan pemerintah&quot; ampuh membalas tuntutan yang terdengar seperti perlawanan</h2>
 <p>Bulan lalu, <a href="https://www.hrw.org/news/2026/11/12/indonesia-alleged-excessive-force-against-protesters">polisi masuk ke kampus UGM</a> untuk memburu mahasiswa yang berunjuk rasa, dan <a href="https://mojok.co/liputan/kabar/ugm-usut-fakta-penangkapan-mahasiswa-aksi-jogja/">delapan mahasiswa ditangkap</a>. Negara jelas tidak ragu memakai kekerasan. Kami tidak menyangkal itu. Tetapi represi bukan satu-satunya masalah. Cara kita berbicara ikut menentukan apakah cap &quot;melawan pemerintah&quot; mudah diterima warga.</p>
 <h3>Masalah pertama: bagi warga, kebebasan berpendapat datang dengan syarat</h3>
 <p>Cara kita dan cara warga memaknai demokrasi berbeda. Di atas kertas, publik menerima kebebasan berpendapat: 76% menganggap negeri tempat rakyat tidak ditangkap karena bersuara sebagai negeri yang demokratis. Namun dalam praktik, kebebasan itu bersyarat (Grafik 6). Dua dari tiga warga menganggap kritik harus disertai solusi. Kebebasan bersuara diperlakukan seperti tamu: boleh bicara selama tidak menyinggung perasaan tuan rumah, apalagi mencela masakannya. </p>
@@ -77,10 +197,11 @@ th{background:#f4f5f5}
 <p>Di sinilah masalah kita. Tuntutan berbasis hak, bahasa yang paling sering kita pakai, meminta tanpa terlihat memberi. Tak heran ia sulit diterima.</p>
 <p>Apakah semua ini berarti hak tidak penting? Tidak. Dalam diskusi kelompok terpumpun tentang transportasi umum di Bandung, bingkai hak pembayar pajak justru diterima. &quot;Lebih berani sih <em>kalo</em> <em>udah</em> bayar pajak. Lebih berani <em>aja</em> untuk <em>complain</em>,&quot; kata seorang responden. Bingkai itu berhasil karena mengikuti logika kesetimpalan: saya sudah membayar pajak, jadi saya pantas mendapat layanan yang layak. </p>
 <p>Praktiknya, alih-alih berkata &quot;kami berhak atas transportasi umum yang layak&quot;, warga bisa bersuara &quot;kami sudah membayar pajak, jadi pemerintah wajib menyediakan transportasi umum yang layak.&quot; Dalam diskusi yang sama, bingkai ini terasa aman untuk dibagikan.</p>
-<p class="prelim">Temuan awal, belum terbit. Sumber: diskusi kelompok terpumpun transportasi umum di Bandung (2026), bagian dari 21 diskusi kelompok terpumpun.</p>
+<p class="prelim">Belum terbit. Sumber: diskusi kelompok terpumpun transportasi umum di Bandung (2026), bagian dari 21 diskusi kelompok terpumpun.</p>
 <h3>Masalah kedua: warga jarang merasa dirugikan, sehingga pengkritik mudah dicap melawan</h3>
 <p>Seperti terlihat pada Grafik 5, warga yang menilai upaya pemerintah belum cukup jarang merasa dirugikan. Hal ini menentukan cara kritik didengar. Orang yang tidak merasa dirugikan sulit memahami mengapa orang lain marah. Ibarat penumpang yang kebagian kursi di bus kota, ia sulit mengerti mengapa penumpang yang berdiri berdesakan terus menggerutu. Kemarahan yang tidak ia rasakan sendiri mudah ia jelaskan dengan motif lain: ditunggangi kepentingan politik, dibayar pihak asing, atau memang ingin melawan. Bisa jadi, dari situlah cap &quot;melawan pemerintah&quot; mudah melekat pada pengkritik, meski hal ini belum kami uji. </p>
-<h2>Menagih kewajiban yang mangkrak lebih aman dan menggerakkan warga, apalagi kalau kita sebarkan bersama</h2>
+</section>
+<section id="menagih-kewajiban-yang-mangkrak-lebih-aman-dan-menggerakkan" class="sec"><h2>Menagih kewajiban yang mangkrak lebih aman dan menggerakkan warga, apalagi kalau kita sebarkan bersama</h2>
 <p>Lalu apa yang harus kita lakukan? Kami belum punya jawaban yang sudah teruji. Yang kami punya adalah tiga hipotesis yang ditopang data. Sebagian akan kami teliti lebih lanjut, dan sisanya terbuka untuk dicoba oleh organisasi yang ingin menerapkannya. Semua dugaan diikat benang merah yang sama: kita tidak perlu melawan landasan moral konservatif. Sebaliknya, kita justru harus berangkat dari landasan itu.</p>
 <h3>Hipotesis: menagih kewajiban terdengar seperti mengingatkan, bukan melawan</h3>
 <h4>Tagih kelalaiannya, jangan protes ketegasannya</h4>
@@ -94,7 +215,7 @@ th{background:#f4f5f5}
 <h3>Hipotesis: narasi baru kuat bila diulang banyak organisasi, dengan ajakan yang konkret</h3>
 <h4>Satu video tak bisa mengikis keyakinan puluhan tahun</h4>
 <p>Eksperimen video yang mengajak warga menuntut perbaikan transportasi umum (2025) hanya sedikit menaikkan keyakinan responden untuk mampu membawa perubahan, dan tidak menggeser keyakinan Negara Kekeluargaan. Keyakinan ini mengendap lapis demi lapis selama puluhan tahun, dan satu video tidak akan mengikisnya. Ia perlu diulang oleh banyak organisasi dengan narasi yang sama. </p>
-<p class="prelim">Temuan awal, belum terbit. Sumber: eksperimen video daring, Bahana dan Communication for Change, 2025 (n = 3.611).</p>
+<p class="prelim">Belum terbit. Sumber: eksperimen video daring, Bahana dan Communication for Change, 2025 (n = 3.611).</p>
 <h4>Ajakan yang kabur melempar beban ke pemerintah</h4>
 <p>Dalam eksperimen Green Barometer, video tentang transisi energi mengubah opini dan urgensi, tetapi tidak menaikkan sumbangan ke LSM atau tanda tangan petisi. Video yang ditutup dengan ajakan mendesak pemerintah malah membuat penonton merasa pemerintahlah yang harus berbuat, bukan dirinya.</p>
 <p>Contoh ajakan yang konkret justru datang dari luar isu lingkungan. Dari 2021 ke 2026, hanya satu aksi kolektif yang naik: ikut boikot, dari 5% menjadi 12% (Green Barometer, 2026). Kami duga kenaikan ini didorong kampanye boikot produk yang terkait Israel sejak akhir 2023. Ajakannya sederhana dan bisa dilakukan sendiri hari itu juga.</p>
@@ -108,15 +229,66 @@ th{background:#f4f5f5}
 <p>Artinya, kita bisa hadir di komunitas dengan pendampingan yang membantu warga menagih jatahnya, bukan menerima hadiah. Cerita keberhasilannya lalu kita sebarkan bersama organisasi lain.</p>
 <h4>Rasa kebersamaan warga butuh wadah</h4>
 <p>Dalam survei Green Barometer, faktor yang paling kuat berkaitan dengan niat ikut aksi kolektif adalah rasa menjadi bagian dari kelompok yang memperjuangkan perubahan (Green Barometer, 2026). Rasa ini sudah dimiliki sebagian besar warga, tetapi jarang berujung pada aksi. Barangkali, rasa kebersamaan itu belum punya wadah yang dipercaya. OMS adalah tempat rasa itu dipupuk dan disalurkan: lewat kegiatan bersama, kemenangan kecil yang terlihat, dan ajakan yang konkret. </p>
-<h2>Sepakati narasi bersama, bukan slogan yang sama</h2>
+</section>
+<section id="sepakati-narasi-bersama-bukan-slogan-yang-sama" class="sec"><h2>Sepakati narasi bersama, bukan slogan yang sama</h2>
 <p>Bersatu dan bersuara lebih lantang saja tidak cukup. Untuk menghentikan Orde Baru jilid II, kita perlu berhenti mengandalkan tuntutan berbasis hak ketika berbicara dengan mayoritas warga yang berpikir dalam logika kewajiban dan kesetimpalan. Kita berangkat dari apa yang mereka pahami, lalu mengubahnya dari dalam. </p>
 <p>Dengan narasi yang sama, kerja banyak organisasi terdengar sebagai satu suara. Orde Baru bertahan karena ceritanya diulang selama puluhan tahun. Untuk melawan jilid keduanya, kita juga butuh cerita yang diulang, oleh banyak suara sekaligus.</p>
 <p>Cerita apa yang bisa kita ulang bersama? Kami punya dua calon, yang akan kami uji tahun depan lewat survei tatap muka. Pertama, memaknai ulang keluarga yang sehat dengan anggota boleh mengingatkan kepala keluarga yang lalai. Kedua, rakyat sebagai pemilik dan negara sebagai pengurus yang harus bertanggung jawab. Arah keduanya sama: menggerakkan warga dari sekadar mematuhi ke berani menagih.</p>
 <p>Kami mengundang organisasi Anda untuk menyusun dan menguji narasi bersama ini dengan kami. Anda tidak perlu mulai dari nol: kami membawa data dan pengalaman menguji pesan, Anda membawa pengetahuan tentang warga yang Anda dampingi. Kalau organisasi Anda ingin ikut, daftarkan diri ke Bahana sebelum 14 Desember 2026. Daftar si <a href="https://bahana-c4c.notion.site/430dafc0d1b18174a909e807e67a0ba9?pvs=143">sini</a>.</p>
-<h2>Catatan metode</h2>
+</section>
+<section id="catatan-metode" class="sec"><h2>Catatan metode</h2>
 <p>Tulisan ini bersandar pada tujuh studi Bahana dan Communication for Change. </p>
-<div class="tablewrap"><table><tr><th>Studi</th><th>Metode dan sampel</th><th>Waktu</th><th>Status</th><th>Penyandang dana</th></tr><tr><td><a href="https://labnarasi.id/instrumen/niat-publik-untuk-menuntut-transisi-energi-yang-cepat-dan-adil/">Green Barometer</a></td><td>Survei nasional, n = 2.033, dan eksperimen video, n = 2.022</td><td>April–Mei 2026</td><td>Terbit</td><td>ViriyaENB</td></tr><tr><td><a href="https://labnarasi.id/instrumen/perubahan-iklim-dalam-pikiran-masyarakat-indonesia-2/">Survei nasional perubahan iklim</a></td><td>Survei nasional, n = 2.990 warga berusia 16–60 tahun di 34 provinsi, ditambah 500 responden di Riau, Kalimantan Barat, dan Papua</td><td>April–Agustus 2021</td><td>Terbit</td><td>Climate and Land Use Alliance (CLUA)</td></tr><tr><td>Diskusi kelompok terpumpun transportasi Bandung </td><td>Bagian dari 21 diskusi kelompok terpumpun yang menguji tiga kampanye</td><td>2026</td><td>Belum terbit</td><td>Kurawal</td></tr><tr><td>Eksperimen video tentang tuntutan rakyat </td><td>Eksperimen acak daring, n = 3.611</td><td>2025</td><td>Belum terbit</td><td>Luminate</td></tr><tr><td>Diskusi kelompok terpumpun uji narasi Voltaire</td><td>Diskusi kelompok terpumpun di Delta Pawan, Bontang, dan Sorong, dibagi menurut gender dan usia</td><td>Agustus 2025</td><td>Analisis internal</td><td>Kurawal</td></tr><tr><td><a href="https://labnarasi.id/topik/bagaimana-masyarakat-memahami-demokrasi-dan-ruang-sipil-di-indonesia/">Survei </a><a href="https://labnarasi.id/topik/bagaimana-masyarakat-memahami-demokrasi-dan-ruang-sipil-di-indonesia/">makna demokrasi</a></td><td>Survei tatap muka, n = 2.520 warga berusia 18+, sampel acak bertingkat</td><td>2024–2025</td><td>Terbit</td><td>Kurawal</td></tr><tr><td><a href="https://labnarasi.id/instrumen/pemahaman-masyarakat-indonesia-dan-narasi-dominan-tentang-pembangunan-dan-pertumbuhan-ekonomi/">S</a><a href="https://labnarasi.id/instrumen/pemahaman-masyarakat-indonesia-dan-narasi-dominan-tentang-pembangunan-dan-pertumbuhan-ekonomi/">tudi narasi pembangunan</a> (Bahana dan Communication for Change)</td><td>Analisis isi kuantitatif 882 pidato pejabat (Orde Baru sampai 2023), diskusi kelompok terpumpun di delapan kabupaten</td><td>2024–2025</td><td>Terbit</td><td>ViriyaENB, CLUA, Forests, People, Climate (FPC)</td></tr></table></div>
+<div class="table-wrap"><table><tr><th>Studi</th><th>Metode dan sampel</th><th>Waktu</th><th>Status</th><th>Penyandang dana</th></tr><tr><td><a href="https://labnarasi.id/instrumen/niat-publik-untuk-menuntut-transisi-energi-yang-cepat-dan-adil/">Green Barometer</a></td><td>Survei nasional, n = 2.033, dan eksperimen video, n = 2.022</td><td>April–Mei 2026</td><td>Terbit</td><td>ViriyaENB</td></tr><tr><td><a href="https://labnarasi.id/instrumen/perubahan-iklim-dalam-pikiran-masyarakat-indonesia-2/">Survei nasional perubahan iklim</a></td><td>Survei nasional, n = 2.990 warga berusia 16–60 tahun di 34 provinsi, ditambah 500 responden di Riau, Kalimantan Barat, dan Papua</td><td>April–Agustus 2021</td><td>Terbit</td><td>Climate and Land Use Alliance (CLUA)</td></tr><tr><td>Diskusi kelompok terpumpun transportasi Bandung </td><td>Bagian dari 21 diskusi kelompok terpumpun yang menguji tiga kampanye</td><td>2026</td><td>Belum terbit</td><td>Kurawal</td></tr><tr><td>Eksperimen video tentang tuntutan rakyat </td><td>Eksperimen acak daring, n = 3.611</td><td>2025</td><td>Belum terbit</td><td>Luminate</td></tr><tr><td>Diskusi kelompok terpumpun uji narasi Voltaire</td><td>Diskusi kelompok terpumpun di Delta Pawan, Bontang, dan Sorong, dibagi menurut gender dan usia</td><td>Agustus 2025</td><td>Analisis internal</td><td>Kurawal</td></tr><tr><td><a href="https://labnarasi.id/topik/bagaimana-masyarakat-memahami-demokrasi-dan-ruang-sipil-di-indonesia/">Survei </a><a href="https://labnarasi.id/topik/bagaimana-masyarakat-memahami-demokrasi-dan-ruang-sipil-di-indonesia/">makna demokrasi</a></td><td>Survei tatap muka, n = 2.520 warga berusia 18+, sampel acak bertingkat</td><td>2024–2025</td><td>Terbit</td><td>Kurawal</td></tr><tr><td><a href="https://labnarasi.id/instrumen/pemahaman-masyarakat-indonesia-dan-narasi-dominan-tentang-pembangunan-dan-pertumbuhan-ekonomi/">S</a><a href="https://labnarasi.id/instrumen/pemahaman-masyarakat-indonesia-dan-narasi-dominan-tentang-pembangunan-dan-pertumbuhan-ekonomi/">tudi narasi pembangunan</a> (Bahana dan Communication for Change)</td><td>Analisis isi kuantitatif 882 pidato pejabat (Orde Baru sampai 2023), diskusi kelompok terpumpun di delapan kabupaten</td><td>2024–2025</td><td>Terbit</td><td>ViriyaENB, CLUA, Forests, People, Climate (FPC)</td></tr></table></div>
+</section>
 </main>
+<footer><span class="wordmark"><img src="img/bahana-ink.png" alt="Bahana" width="125" height="20"></span><br>Data and narratives for a more informed, critical and engaged society.</footer>
+<script>
+
+(function(){
+  var t=document.getElementById('title');
+  var m=t.innerHTML.match(/^(.*?):\s*(.*)$/);
+  if(m){t.innerHTML=m[1]+'<span class="sub">'+m[2]+'</span>';}
+  var by=document.getElementById('byline');
+  document.querySelectorAll('figure.photo img').forEach(function(img){
+    function f(){ if(img.naturalHeight>img.naturalWidth) img.parentNode.classList.add('portrait'); }
+    img.complete?f():img.addEventListener('load',f);
+  });
+  var body=document.body, btn=document.getElementById('menuBtn'), drawer=document.getElementById('drawer'),
+      scrim=document.getElementById('scrim'), closeBtn=document.getElementById('closeBtn');
+  function open(){body.classList.add('nav-open');btn.setAttribute('aria-expanded','true');drawer.setAttribute('aria-hidden','false');
+    var a=drawer.querySelector('a.active')||drawer.querySelector('a'); setTimeout(function(){a&&a.focus();},50);}
+  function close(ret){body.classList.remove('nav-open');btn.setAttribute('aria-expanded','false');drawer.setAttribute('aria-hidden','true'); if(ret!==false) btn.focus();}
+  btn.addEventListener('click',function(){body.classList.contains('nav-open')?close():open();});
+  closeBtn.addEventListener('click',function(){close();});
+  scrim.addEventListener('click',function(){close();});
+  document.addEventListener('keydown',function(e){
+    if(!body.classList.contains('nav-open')) return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){var f=drawer.querySelectorAll('a,button'),first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+  });
+  drawer.querySelectorAll('a[data-target]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); var el=document.getElementById(a.dataset.target); close(false);
+      if(el){ el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+        try{history.replaceState(null,'','#'+a.dataset.target);}catch(_){}
+        var h=el.querySelector('h2')||el; h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+    });
+  });
+  var secs=[].slice.call(document.querySelectorAll('section.sec')), links={}, cur=document.getElementById('current'), prog=document.getElementById('progress');
+  drawer.querySelectorAll('#navList a').forEach(function(a){links[a.dataset.target]=a;});
+  function onScroll(){
+    var y=window.scrollY+120, active=null;
+    secs.forEach(function(s){ if(s.offsetTop<=y) active=s; });
+    Object.keys(links).forEach(function(k){links[k].classList.toggle('active',active&&active.id===k);});
+    cur.textContent=active?active.querySelector('h2').textContent:'';
+    var h=document.documentElement.scrollHeight-window.innerHeight; prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
+  if(location.hash){var el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(function(){el.scrollIntoView();},60);}
+})();
+</script>
 <script>
 (function () {
   var fmt1 = function (v) { return v.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
